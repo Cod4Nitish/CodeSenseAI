@@ -18,16 +18,8 @@
   <img alt="Python" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white&style=for-the-badge">
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white&style=for-the-badge">
   <img alt="React" src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black&style=for-the-badge">
-  <img alt="Vite" src="https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white&style=for-the-badge">
   <img alt="Gemini" src="https://img.shields.io/badge/Google%20Gemini-8E75B2?logo=googlegemini&logoColor=white&style=for-the-badge">
-  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white&style=for-the-badge">
-</p>
-
-<p>
-  <img alt="tests" src="https://img.shields.io/badge/tests-47%20passing-6ee7b0?style=flat-square">
-  <img alt="languages" src="https://img.shields.io/badge/languages-Python%20·%20JS%20·%20TS%20·%20Java%20·%20C%2B%2B%20·%20Go-7b87ff?style=flat-square">
-  <img alt="no login" src="https://img.shields.io/badge/no%20sign--up%20needed-ff8ad8?style=flat-square">
-  <img alt="PWA" src="https://img.shields.io/badge/installable-PWA-ffb454?style=flat-square">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-6ee7b0?style=for-the-badge"></a>
 </p>
 
 </div>
@@ -172,7 +164,10 @@ docker run -p 8080:8080 -e GEMINI_API_KEY=your_key -e SECRET_KEY=$(python -c "im
 | `GEMINI_TIMEOUT_S` | no | `20` | A slow Gemini call is cut at this limit and retried once |
 | `RATE_LIMIT_ENABLED` | no | `true` | Limits analyze requests per minute |
 | `DEMO_EMAIL` / `DEMO_PASSWORD` | no | none | Enables the one-click guest login |
-| `VITE_API_URL` | no | `http://localhost:8000` | Frontend only, used for local dev |
+| `VITE_API_URL` | no | `http://localhost:8000` | Frontend only, used for local dev ([`frontend/.env.example`](frontend/.env.example)) |
+| `GEMINI_API_KEYS` / `GEMINI_HEDGE_S` | no | none | Optional backup keys, raced in when the main key is slow or rate-limited |
+| `ACCESS_TOKEN_EXPIRE_MINUTES` / `BCRYPT_ROUNDS` | no | see example | Login token lifetime and hashing cost |
+| `RATE_LIMIT_ANALYZE_PER_MINUTE` / `CORS_ORIGINS` | no | see example | Analyze rate limit and allowed browser origins |
 
 See [`backend/.env.example`](backend/.env.example).
 </details>
@@ -200,6 +195,7 @@ cd backend
 pip install -r requirements-dev.txt
 python -m pytest -q          # 47 tests: auth, analyze, diff parser, AI tools
 ```
+<!-- TODO: re-run pytest and confirm the "47" count (backend/tests defines 48 test functions, one file uses parametrize). -->
 
 ## 🗂️ Project layout
 
@@ -247,6 +243,15 @@ project and a fast first pass, not a replacement for a human reviewer or a full 
 - [ ] Bandit, ESLint and Semgrep alongside the AI
 - [ ] Team workspaces and shareable report links
 - [ ] Whole-repository scan and CI action
+
+## 🤝 Contributing
+
+Issues and pull requests are welcome. Run the backend tests (`cd backend && python -m pytest -q`) and check that
+the frontend still builds (`cd frontend && npm run build`) before opening a PR. Never commit a real `.env`.
+
+## 📄 License
+
+Released under the [MIT License](LICENSE).
 
 ## 👨‍💻 Author
 
